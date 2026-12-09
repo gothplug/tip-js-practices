@@ -9,6 +9,12 @@ export class ApiError extends Error {
 }
 export function errorHandler(error, req, res, next) {
   if (res.headersSent) return next(error);
+  if (error.type === 'entity.parse.failed') {
+    error = new ApiError(400, 'INVALID_JSON', 'Тело запроса должно содержать корректный JSON.');
+  }
+  if (error.type === 'entity.too.large') {
+    error = new ApiError(413, 'BODY_TOO_LARGE', 'Тело запроса превышает допустимый размер.');
+  }
   // Express декодирует :id до вызова маршрута.
   const invalidUri = error instanceof URIError;
   const known = error instanceof ApiError;

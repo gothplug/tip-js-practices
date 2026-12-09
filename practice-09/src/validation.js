@@ -3,6 +3,24 @@ import { ApiError } from './errors.js';
 const FILTER_NAMES = ['completed', 'priority', 'categoryId', 'q'];
 const PRIORITIES = ['low', 'medium', 'high'];
 
+export function validateTaskDraft(draft, categories) {
+  const title = typeof draft?.title === 'string' ? draft.title.trim() : '';
+  const priority = draft?.priority === undefined ? 'medium' : draft.priority;
+  const categoryId = draft?.categoryId === undefined ? categories[0]?.id : draft.categoryId;
+  const errors = {};
+
+  if (!title) errors.title = 'Введите непустое название задачи.';
+  else if (title.length > 100) errors.title = 'Название должно содержать не больше 100 символов.';
+  if (!PRIORITIES.includes(priority)) errors.priority = 'Выберите допустимый приоритет.';
+  if (!categories.some(category => category.id === categoryId)) {
+    errors.categoryId = 'Выберите существующую категорию.';
+  }
+  if (Object.keys(errors).length > 0) {
+    throw new ApiError(400, 'INVALID_TASK', 'Проверьте поля задачи.', errors);
+  }
+  return { title, priority, categoryId };
+}
+
 export function parsePositiveId(raw) {
   if (typeof raw !== 'string' || !/^[1-9]\d*$/.test(raw)) return null;
   const id = Number(raw);

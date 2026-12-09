@@ -47,7 +47,7 @@ export default function App() {
     <button type="button" onClick={data.refresh}>Обновить список</button>
     <button type="button" disabled={disabled} onClick={reset}>Восстановить набор</button>
     <p role="status">{data.pending ? 'Сохранение…' : notice}</p>
-    {data.mutationError && <p role="alert">Изменение не подтверждено: {data.mutationError.message}. При сетевой ошибке обновите список перед повтором.</p>}
+    {data.mutationError && <p role="alert">Изменение не подтверждено: {data.mutationError.message} При сетевой ошибке обновите список перед повтором.</p>}
     {categories.length > 0 && <TaskForm key={editingTask?.id ?? 'new'} categories={categories} initialTask={editingTask} onSave={save} onCancel={() => setEditingTask(null)} disabled={disabled} />}
     <section aria-busy={data.status === 'loading'}>
       <h2>Результат запроса</h2>

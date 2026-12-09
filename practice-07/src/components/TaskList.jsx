@@ -14,7 +14,7 @@ export default function TaskList({ tasks, categories, hasTasks = true, onToggle,
             />
           ))}
         </ul>
-      ) : <p>{hasTasks ? 'По выбранным фильтрам задач нет.' : 'Задач пока нет.'}</p>}
+      ) : <p>{hasTasks ? 'Список задач пуст. Измените фильтры.' : 'Список задач пуст'}</p>}
     </section>
   );
 }

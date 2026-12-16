@@ -152,6 +152,16 @@ function printTable(rows, fields) {
   return lines.join('\n');
 }
 
+// Убирает общий отступ у многострочного SQL, чтобы запрос печатался ровно.
+function dedent(text) {
+  const lines = text.replace(/^\n+|\s+$/g, '').split('\n');
+  const indents = lines
+    .filter(line => line.trim().length > 0)
+    .map(line => line.match(/^\s*/)[0].length);
+  const shift = Math.min(...indents);
+  return lines.map(line => line.slice(shift)).join('\n');
+}
+
 function loadEnv() {
   if (process.env.DATABASE_URL) return;
   try {
@@ -183,6 +193,8 @@ try {
     const { title, sql } = QUERIES[key];
     const result = await pool.query(sql);
     console.log(`\n${title}`);
+    console.log(dedent(sql));
+    console.log('');
     console.log(printTable(result.rows, result.fields));
   }
 } finally {

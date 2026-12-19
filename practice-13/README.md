@@ -84,4 +84,4 @@ npm run quality
 
 Проверки покрывают контракт API и работу базы на учебной схеме. Браузерный интерфейс, нагрузка и многопользовательский доступ за пределами набора.
 
-[История ПР13 в репозитории](https://github.com/gothplug/tip-js-practices/commits/main/practice-13)
+[Коммит ПР13](https://github.com/gothplug/tip-js-practices/commit/9121c9261cb86882660a05682494566f6359bbd9)

@@ -71,7 +71,7 @@ docker compose down
 
 Исходный набор — 41 pass и 14 todo. В итоговом локальном наборе 57 pass, 0 fail, 0 todo, 0 skip. Покрытие — 95,58% строк, 93,33% функций, 91,04% ветвей. Включён также регрессионный тест варианта ПР13. Smoke использует `GET /api/tasks`, поскольку параметр `limit` не входит в контракт API.
 
-[Релизный коммит](https://github.com/gothplug/tip-js-practices/commit/v1.0.0) · [Аннотированный тег v1.0.0](https://github.com/gothplug/tip-js-practices/tree/v1.0.0) · [GitHub Actions Quality](https://github.com/gothplug/tip-js-practices/actions/workflows/quality.yml)
+[Релизный коммит](https://github.com/gothplug/tip-js-practices/commit/v1.0.0) · [Аннотированный тег v1.0.0](https://github.com/gothplug/tip-js-practices/tree/v1.0.0) · [Успешный запуск GitHub Actions Quality](https://github.com/gothplug/tip-js-practices/actions/runs/50477244052)
 
 [Эксплуатационная памятка](docs/OPERATIONS.md) · [План демонстрации](docs/DEMO.md) · [История изменений](CHANGELOG.md)
 
